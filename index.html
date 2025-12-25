@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Game Matematika Anak</title>
+
+  <style>
+    body {
+      background-color: #cceeff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .game {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      font-size: 26px;
+      color: #333;
+    }
+
+    input {
+      font-size: 20px;
+      padding: 8px;
+      width: 100px;
+      text-align: center;
+      border-radius: 10px;
+      border: 2px solid #66aaff;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 15px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #nyawa {
+      font-size: 26px;
+      margin-top: 10px;
+    }
+
+    #hasil {
+      font-size: 20px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="game">
+    <h2 id="soal"></h2>
+    <input type="number" id="jawaban">
+    <br><br>
+    <button onclick="cekJawaban()">Jawab</button>
+    <div id="hasil"></div>
+    <div id="nyawa">❤️❤️❤️</div>
+  </div>
+
+  <script>
+    let nyawa = 3;
+    let a, b;
+
+    function buatSoal() {
+      a = Math.floor(Math.random() * 10) + 1; // angka 1-10
+      b = Math.floor(Math.random() * 10) + 1;
+      document.getElementById("soal").innerText = `${a} + ${b} = ?`;
+      document.getElementById("jawaban").value = "";
+      document.getElementById("hasil").innerText = "";
+    }
+
+    function cekJawaban() {
+      let jawaban = parseInt(document.getElementById("jawaban").value);
+      if (jawaban === a + b) {
+        document.getElementById("hasil").innerText = "Benar! 🎉";
+        buatSoal();
+      } else {
+        nyawa--;
+        document.getElementById("hasil").innerText = "Salah 😢";
+        updateNyawa();
+        if (nyawa <= 0) {
+          document.getElementById("hasil").innerText = "Game Over 😭";
+          document.getElementById("soal").innerText = "";
+          document.getElementById("jawaban").disabled = true;
+        }
+      }
+    }
+
+    function updateNyawa() {
+      let hearts = "";
+      for (let i = 0; i < nyawa; i++) {
+        hearts += "❤️";
+      }
+      document.getElementById("nyawa").innerText = hearts;
+    }
+
+    // mulai soal pertama
+    buatSoal();
+  </script>
+
+</body>
+</html>
